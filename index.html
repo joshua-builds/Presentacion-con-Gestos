@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GestureFlow | AI Presentation Controller</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    
+    <!-- MediaPipe Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"></script>
+    
+    <!-- PDF.js -->
+    <script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.4.120/build/pdf.min.js"></script>
+</head>
+<body>
+    <div id="app">
+        <header>
+            <div class="logo">GESTURE FLOW</div>
+            <div class="controls">
+                <button class="btn" id="btn-camera">
+                    <span class="status-dot" id="camera-status-dot" style="background: #ef4444; box-shadow: 0 0 10px #ef4444;"></span>
+                    Toggle AI Camera
+                </button>
+                <label for="file-upload" class="btn btn-primary">
+                    Upload PDF / Presentation
+                </label>
+                <input type="file" id="file-upload" accept=".pdf">
+            </div>
+        </header>
+
+        <main>
+            <div id="gesture-status">
+                <span class="status-dot"></span>
+                <span id="gesture-label">Tracking Active</span>
+            </div>
+
+            <div id="presentation-container">
+                <div class="upload-zone" id="initial-upload-zone">
+                    <div class="upload-icon">📄</div>
+                    <h2>Welcome to the Future of Presentations</h2>
+                    <p>Upload a PDF to start controlling it with your hands.</p>
+                </div>
+                <canvas id="presentation-canvas"></canvas>
+            </div>
+
+            <div id="camera-hud">
+                <video id="webcam" autoplay playsinline></video>
+                <canvas id="hands-overlay"></canvas>
+            </div>
+        </main>
+
+        <div id="hand-pointer"></div>
+    </div>
+
+    <!-- Application Logic -->
+    <script src="pdf-viewer.js"></script>
+    <script src="gesture-engine.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
